@@ -1,0 +1,19 @@
+import React, { useEffect } from 'react';
+import ReactDOM from 'react-dom';
+import './Modal.scss';
+
+const Modal = ({ isOpen, onClose, children }) => {
+    if (!isOpen) return null;
+
+    return ReactDOM.createPortal(
+        <div className="modal-overlay">
+            <div className="modal-content">
+                <button className="modal-close" onClick={onClose}>&times;</button>
+                {children}
+            </div>
+        </div>,
+        document.body
+    );
+};
+
+export default Modal;
