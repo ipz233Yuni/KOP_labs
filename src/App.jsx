@@ -1,28 +1,24 @@
 import React, { useState } from 'react';
-import StartPage from './pages/StartPage';
-import GamePage from './pages/GamePage';
-import ResultPage from './pages/ResultPage';
-
-// Глобальні стилі можна імпортувати тут, але ми їх винесли в компоненти.
-// Можеш залишити цей файл без CSS імпорту, якщо App.scss пустий.
+import StartPage from './pages/StartPage.jsx';
+import GamePage from './pages/GamePage.jsx';
+import './App.scss';
 
 function App() {
-    // Стани гри: 'start' | 'playing' | 'result'
     const [gameState, setGameState] = useState('start');
-    const [isWin, setIsWin] = useState(false);
+    const [settings, setSettings] = useState(null);
 
-    // Функції перемикання
-    const handleStartGame = () => {
+    const handleStartGame = (gameSettings) => {
+        setSettings(gameSettings);
         setGameState('playing');
     };
 
-    const handleFinishGame = (winStatus) => {
-        setIsWin(winStatus);
-        setGameState('result');
+    const handleExit = () => {
+        setGameState('start');
     };
 
+    const [gameId, setGameId] = useState(0);
     const handleRestart = () => {
-        setGameState('start');
+        setGameId(prev => prev + 1);
     };
 
     return (
@@ -32,12 +28,14 @@ function App() {
             )}
 
             {gameState === 'playing' && (
-                <GamePage onFinish={handleFinishGame} />
+                <GamePage
+                    key={gameId}
+                    settings={settings}
+                    onRestart={handleRestart}
+                    onExit={handleExit}
+                />
             )}
 
-            {gameState === 'result' && (
-                <ResultPage isWin={isWin} onRestart={handleRestart} />
-            )}
         </div>
     );
 }
