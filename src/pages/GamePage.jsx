@@ -1,32 +1,59 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useParams, useLocation, useNavigate } from 'react-router-dom';
 import Layout from '../components/Layout/Layout';
 import MazeBoard from '../components/MazeBoard/MazeBoard';
 import Button from '../components/Button/Button';
+import Modal from '../components/Modal/Modal';
+import { useMazeGame } from '../hooks/useMazeGame';
 
-const GamePage = ({ onFinish }) => {
+const GamePage = () => {
+    const { username } = useParams();
+    const location = useLocation();
+    const navigate = useNavigate();
+
+    const difficulty = location.state?.difficulty || 'medium';
+
+    const [showModal, setShowModal] = useState(false);
+
+    const handleWin = () => {
+        setShowModal(true);
+    };
+
+    const { mazeGrid, playerPos, steps } = useMazeGame(difficulty, handleWin);
+
+    const handleExit = () => {
+        navigate('/');
+    };
+
+    const [gameId, setGameId] = useState(0);
+    const handleRestart = () => {
+        setShowModal(false);
+        setGameId(prev => prev + 1);
+    };
+
     return (
-        <Layout title="Рівень 1">
-            <div className="game-info" style={{ display: 'flex', justifyContent: 'space-around', marginBottom: '1rem', fontWeight: 'bold' }}>
-                <span>Час: 00:00</span>
-                <span>Кроків: 0</span>
+        <Layout title={`Грає: ${username}`}>
+            <div className="game-info" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
+                <span>Складність: {difficulty}</span>
+                <span>Кроків: {steps}</span>
             </div>
 
-            <MazeBoard />
+            <MazeBoard key={gameId} mazeGrid={mazeGrid} playerPos={playerPos} />
 
             <div className="game-actions">
-                <p style={{ fontSize: '0.9rem', color: '#666' }}>
-                    (Тут буде керування стрілками клавіатури)
-                </p>
-                <hr style={{ margin: '15px 0', border: 'none', borderTop: '1px solid #eee' }} />
-
-                {/* Кнопки для тестування переходів */}
-                <Button onClick={() => onFinish(true)} variant="secondary">
-                    Дійти до виходу
-                </Button>
-                <Button onClick={() => onFinish(false)} variant="danger">
-                    Потрапити в пастку
-                </Button>
+                <Button onClick={handleExit} variant="danger">Вийти в меню</Button>
             </div>
+
+            <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
+                <h2 style={{ color: 'green' }}>Перемога!</h2>
+                <p>Вітаємо, <b>{username}</b>!</p>
+                <p>Ви пройшли рівень за <b>{steps}</b> кроків.</p>
+
+                <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', marginTop: '20px' }}>
+                    <Button onClick={handleRestart}>Грати знову</Button>
+                    <Button onClick={handleExit} variant="secondary">В меню</Button>
+                </div>
+            </Modal>
         </Layout>
     );
 };

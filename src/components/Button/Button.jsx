@@ -1,9 +1,12 @@
 import React from 'react';
-import './Button.scss';
+import styles from './Button.module.scss';
 
 const Button = ({ onClick, children, variant = 'primary' }) => {
+
+    const className = `${styles.btn} ${styles[`btn-${variant}`]}`;
+
     return (
-        <button className={`btn btn-${variant}`} onClick={onClick}>
+        <button className={className} onClick={onClick}>
             {children}
         </button>
     );

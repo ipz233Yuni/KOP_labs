@@ -1,43 +1,19 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import StartPage from './pages/StartPage';
 import GamePage from './pages/GamePage';
-import ResultPage from './pages/ResultPage';
-
-// Глобальні стилі можна імпортувати тут, але ми їх винесли в компоненти.
-// Можеш залишити цей файл без CSS імпорту, якщо App.scss пустий.
+import './App.scss';
 
 function App() {
-    // Стани гри: 'start' | 'playing' | 'result'
-    const [gameState, setGameState] = useState('start');
-    const [isWin, setIsWin] = useState(false);
-
-    // Функції перемикання
-    const handleStartGame = () => {
-        setGameState('playing');
-    };
-
-    const handleFinishGame = (winStatus) => {
-        setIsWin(winStatus);
-        setGameState('result');
-    };
-
-    const handleRestart = () => {
-        setGameState('start');
-    };
-
     return (
         <div className="app">
-            {gameState === 'start' && (
-                <StartPage onStart={handleStartGame} />
-            )}
+            <Routes>
+                <Route path="/" element={<StartPage />} />
 
-            {gameState === 'playing' && (
-                <GamePage onFinish={handleFinishGame} />
-            )}
+                <Route path="/game/:username" element={<GamePage />} />
 
-            {gameState === 'result' && (
-                <ResultPage isWin={isWin} onRestart={handleRestart} />
-            )}
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
         </div>
     );
 }
