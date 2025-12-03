@@ -2,29 +2,24 @@ import React from 'react';
 import Layout from '../components/Layout/Layout';
 import MazeBoard from '../components/MazeBoard/MazeBoard';
 import Button from '../components/Button/Button';
+import { useMazeGame } from '../hooks/useMazeGame';
 
 const GamePage = ({ onFinish }) => {
+    const { mazeGrid, playerPos, steps } = useMazeGame(onFinish);
+
     return (
         <Layout title="Рівень 1">
-            <div className="game-info" style={{ display: 'flex', justifyContent: 'space-around', marginBottom: '1rem', fontWeight: 'bold' }}>
-                <span>Час: 00:00</span>
-                <span>Кроків: 0</span>
+            <div className="game-info" style={{ display: 'flex', justifyContent: 'space-between', padding: '0 20px', fontWeight: 'bold' }}>
+                <span>Кроків: {steps}</span>
+                <span style={{ color: '#666' }}>Використовуйте стрілки ⬅️⬆️⬇️➡️</span>
             </div>
 
-            <MazeBoard />
+            {/* Компонент чистий, він просто малює те, що дає хук */}
+            <MazeBoard mazeGrid={mazeGrid} playerPos={playerPos} />
 
             <div className="game-actions">
-                <p style={{ fontSize: '0.9rem', color: '#666' }}>
-                    (Тут буде керування стрілками клавіатури)
-                </p>
-                <hr style={{ margin: '15px 0', border: 'none', borderTop: '1px solid #eee' }} />
-
-                {/* Кнопки для тестування переходів */}
-                <Button onClick={() => onFinish(true)} variant="secondary">
-                    Дійти до виходу
-                </Button>
                 <Button onClick={() => onFinish(false)} variant="danger">
-                    Потрапити в пастку
+                    Здатися
                 </Button>
             </div>
         </Layout>
