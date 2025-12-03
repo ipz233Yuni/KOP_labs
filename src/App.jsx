@@ -1,41 +1,19 @@
-import React, { useState } from 'react';
-import StartPage from './pages/StartPage.jsx';
-import GamePage from './pages/GamePage.jsx';
+import React from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import StartPage from './pages/StartPage';
+import GamePage from './pages/GamePage';
 import './App.scss';
 
 function App() {
-    const [gameState, setGameState] = useState('start');
-    const [settings, setSettings] = useState(null);
-
-    const handleStartGame = (gameSettings) => {
-        setSettings(gameSettings);
-        setGameState('playing');
-    };
-
-    const handleExit = () => {
-        setGameState('start');
-    };
-
-    const [gameId, setGameId] = useState(0);
-    const handleRestart = () => {
-        setGameId(prev => prev + 1);
-    };
-
     return (
         <div className="app">
-            {gameState === 'start' && (
-                <StartPage onStart={handleStartGame} />
-            )}
+            <Routes>
+                <Route path="/" element={<StartPage />} />
 
-            {gameState === 'playing' && (
-                <GamePage
-                    key={gameId}
-                    settings={settings}
-                    onRestart={handleRestart}
-                    onExit={handleExit}
-                />
-            )}
+                <Route path="/game/:username" element={<GamePage />} />
 
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
         </div>
     );
 }

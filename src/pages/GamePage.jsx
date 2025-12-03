@@ -1,44 +1,57 @@
 import React, { useState } from 'react';
-import Layout from '../components/Layout/Layout.jsx';
-import MazeBoard from '../components/MazeBoard/MazeBoard.jsx';
-import Button from '../components/Button/Button.jsx';
-import Modal from '../components/Modal/Modal.jsx';
-import { useMazeGame } from '../hooks/useMazeGame.js';
+import { useParams, useLocation, useNavigate } from 'react-router-dom';
+import Layout from '../components/Layout/Layout';
+import MazeBoard from '../components/MazeBoard/MazeBoard';
+import Button from '../components/Button/Button';
+import Modal from '../components/Modal/Modal';
+import { useMazeGame } from '../hooks/useMazeGame';
 
-const GamePage = ({ settings, onRestart, onExit }) => {
+const GamePage = () => {
+    const { username } = useParams();
+    const location = useLocation();
+    const navigate = useNavigate();
+
+    const difficulty = location.state?.difficulty || 'medium';
+
     const [showModal, setShowModal] = useState(false);
 
     const handleWin = () => {
         setShowModal(true);
     };
 
-    const { mazeGrid, playerPos, steps } = useMazeGame(settings.difficulty, handleWin);
+    const { mazeGrid, playerPos, steps } = useMazeGame(difficulty, handleWin);
+
+    const handleExit = () => {
+        navigate('/');
+    };
+
+    const [gameId, setGameId] = useState(0);
+    const handleRestart = () => {
+        setShowModal(false);
+        setGameId(prev => prev + 1);
+    };
 
     return (
-        <Layout title={`Грає: ${settings.username}`}>
+        <Layout title={`Грає: ${username}`}>
             <div className="game-info" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10 }}>
-                <span>Складність: {settings.difficulty}</span>
+                <span>Складність: {difficulty}</span>
                 <span>Кроків: {steps}</span>
             </div>
 
-            <MazeBoard mazeGrid={mazeGrid} playerPos={playerPos} />
+            <MazeBoard key={gameId} mazeGrid={mazeGrid} playerPos={playerPos} />
 
             <div className="game-actions">
-                <Button onClick={onExit} variant="danger">Вийти в меню</Button>
+                <Button onClick={handleExit} variant="danger">Вийти в меню</Button>
             </div>
 
             <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
-                <h2 style={{ color: 'green' }}>🎉 Перемога!</h2>
-                <p>Вітаємо, <b>{settings.username}</b>!</p>
+                <h2 style={{ color: 'green' }}>Перемога!</h2>
+                <p>Вітаємо, <b>{username}</b>!</p>
                 <p>Ви пройшли рівень за <b>{steps}</b> кроків.</p>
 
                 <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', marginTop: '20px' }}>
-                    <Button onClick={() => {
-                        setShowModal(false);
-                        onRestart();
-                    }}>Грати знову</Button>
-
-                    <Button onClick={onExit} variant="secondary">В меню</Button>
+                    <Button onClick={handleRestart}>Грати знову</Button>
+                    <Button onClick={handleExit} variant="secondary">В меню</Button>
                 </div>
             </Modal>
         </Layout>
