@@ -1,18 +1,13 @@
 import React from 'react';
-import Layout from '../components/Layout/Layout';
-import Button from '../components/Button/Button';
+import Layout from '../components/Layout/Layout.jsx';
+import SettingsForm from '../components/SettingsForm/SettingsForm.jsx';
 
 const StartPage = ({ onStart }) => {
     return (
-        <Layout title="Головне меню">
+        <Layout title="Налаштування гри">
             <div className="start-content">
-                <p>
-                    Ласкаво просимо у гру <strong>Maze Runner</strong>! <br />
-                    Ваша мета — знайти вихід, уникаючи тупиків.
-                </p>
-                <div style={{ marginTop: '20px' }}>
-                    <Button onClick={onStart} variant="primary">Почати гру</Button>
-                </div>
+                <p>Налаштуйте параметри перед початком пригоди:</p>
+                <SettingsForm onStart={onStart} />
             </div>
         </Layout>
     );
