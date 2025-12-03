@@ -1,0 +1,70 @@
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+  background-color: #334155;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #475569;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+
+    label {
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"],
+    select {
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 12px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: #64748b;
+      }
+
+      &:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      }
+    }
+
+    .error {
+      color: #f87171;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+  }
+
+  .checkbox-group {
+    label {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      color: #cbd5e1;
+
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #6366f1;
+        cursor: pointer;
+      }
+    }
+  }
+}

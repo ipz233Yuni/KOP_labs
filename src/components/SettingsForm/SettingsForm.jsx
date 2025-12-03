@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import Button from '../Button/Button';
-import './SettingsForm.scss';
+import styles from './SettingsForm.module.scss';
 
 const schema = yup.object({
     username: yup.string().required("Введіть ім'я гравця").min(2, "Мінімум 2 літери"),
@@ -32,30 +32,29 @@ const SettingsForm = ({ onStart, initialValues }) => {
     }, [setValue]);
 
     const onSubmit = (data) => {
-        // Зберігаємо в localStorage
         localStorage.setItem('mazeGameSettings', JSON.stringify(data));
         onStart(data);
     };
 
     return (
-        <form className="settings-form" onSubmit={handleSubmit(onSubmit)}>
-            <div className="form-group">
+        <form className={styles['settings-form']} onSubmit={handleSubmit(onSubmit)}>
+            <div className={styles['form-group']}>
                 <label>Ім'я гравця:</label>
-                <input {...register("username")} placeholder="Hero" />
-                <span className="error">{errors.username?.message}</span>
+                <input {...register("username")} placeholder="Hero" type="text" />
+                <span className={styles.error}>{errors.username?.message}</span>
             </div>
 
-            <div className="form-group">
+            <div className={styles['form-group']}>
                 <label>Складність:</label>
                 <select {...register("difficulty")}>
-                    <option value="easy">Легко (5x5)</option>
-                    <option value="medium">Середньо (10x10)</option>
-                    <option value="hard">Важко (15x15)</option>
+                    <option value="easy">Легко (9x9)</option>
+                    <option value="medium">Середньо (15x15)</option>
+                    <option value="hard">Важко (21x21)</option>
                 </select>
-                <span className="error">{errors.difficulty?.message}</span>
+                <span className={styles.error}>{errors.difficulty?.message}</span>
             </div>
 
-            <div className="form-group checkbox-group">
+            <div className={`${styles['form-group']} ${styles['checkbox-group']}`}>
                 <label>
                     <input type="checkbox" {...register("sound")} />
                     Увімкнути звуки

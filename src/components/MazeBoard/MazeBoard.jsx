@@ -1,30 +1,31 @@
 import React from 'react';
-import './MazeBoard.scss';
+import styles from './MazeBoard.module.scss';
 
 const MazeBoard = ({ mazeGrid, playerPos }) => {
     if (!mazeGrid || mazeGrid.length === 0) {
-        return <div className="maze-board">Завантаження...</div>;
+        return <div className={styles['maze-board']}>Завантаження...</div>;
     }
 
-    // Перевіряємо розмір: якщо більше 10, то це "великий" рівень
     const isLargeGrid = mazeGrid.length > 10;
 
+    const boardClasses = `${styles['maze-board']} ${isLargeGrid ? styles.dense : ''}`;
+
     return (
-        // Додаємо клас 'dense', якщо сітка велика
-        <div className={`maze-board ${isLargeGrid ? 'dense' : ''}`}>
+        <div className={boardClasses}>
             {mazeGrid.map((row, rowIndex) => (
-                <div key={rowIndex} className="maze-row">
+                <div key={rowIndex} className={styles['maze-row']}>
                     {row.map((cellType, colIndex) => {
                         const isPlayerHere = playerPos.x === colIndex && playerPos.y === rowIndex;
 
-                        let cellClass = 'cell';
-                        if (cellType === 1) cellClass += ' wall';
-                        if (cellType === 2) cellClass += ' start';
-                        if (cellType === 3) cellClass += ' finish';
+                        let cellClasses = [styles.cell];
+
+                        if (cellType === 1) cellClasses.push(styles.wall);
+                        if (cellType === 2) cellClasses.push(styles.start);
+                        if (cellType === 3) cellClasses.push(styles.finish);
 
                         return (
-                            <div key={colIndex} className={cellClass}>
-                                {isPlayerHere && <div className="player">🏃‍♂️</div>}
+                            <div key={colIndex} className={cellClasses.join(' ')}>
+                                {isPlayerHere && <div className={styles.player}>🏃‍♂️</div>}
                                 {cellType === 3 && !isPlayerHere && '🏁'}
                             </div>
                         );
