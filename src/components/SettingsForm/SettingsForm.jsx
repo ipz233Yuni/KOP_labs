@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import Button from '../Button/Button';
+import { useStore } from '../../store/useStore';
 import styles from './SettingsForm.module.scss';
 
 const schema = yup.object({
@@ -11,28 +12,23 @@ const schema = yup.object({
     sound: yup.boolean(),
 }).required();
 
-const SettingsForm = ({ onStart, initialValues }) => {
+const SettingsForm = ({ onStart }) => {
+    const settings = useStore((state) => state.settings);
+    const updateSettings = useStore((state) => state.updateSettings);
+
     const { register, handleSubmit, formState: { errors }, setValue } = useForm({
         resolver: yupResolver(schema),
-        defaultValues: initialValues || {
-            username: '',
-            difficulty: 'medium',
-            sound: true
-        }
+        defaultValues: settings
     });
 
     useEffect(() => {
-        const saved = localStorage.getItem('mazeGameSettings');
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            setValue('username', parsed.username);
-            setValue('difficulty', parsed.difficulty);
-            setValue('sound', parsed.sound);
-        }
-    }, [setValue]);
+        setValue('username', settings.username);
+        setValue('difficulty', settings.difficulty);
+        setValue('sound', settings.sound);
+    }, [settings, setValue]);
 
     const onSubmit = (data) => {
-        localStorage.setItem('mazeGameSettings', JSON.stringify(data));
+        updateSettings(data);
         onStart(data);
     };
 
